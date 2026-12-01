@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, NavLink, useNavigate } from "react-router-dom";
 import { Menu, X } from "lucide-react";
+import "./Header.css";
 
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -42,7 +43,7 @@ export function Header() {
     navigate("/");
   };
   return (
-    <header className="fixed w-full bg-white/80 backdrop-blur-sm border-b z-50">
+    <header className="fixed w-full border-b z-50 site-header">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           <Link to="/" className="flex items-center">
@@ -60,30 +61,30 @@ export function Header() {
           </Link>
 
           <nav className="hidden md:flex space-x-8">
-            <Link
+            <NavLink
               to="/about"
-              className="text-gray-700 hover:text-yellow-500 transition-colors"
+              className="site-header__nav-link"
             >
               About
-            </Link>
-            <Link
+            </NavLink>
+            <NavLink
               to="/chapters"
-              className="text-gray-700 hover:text-yellow-500 transition-colors"
+              className="site-header__nav-link"
             >
               Chapters
-            </Link>
-            <Link
+            </NavLink>
+            <NavLink
               to="/events"
-              className="text-gray-700 hover:text-yellow-500 transition-colors"
+              className="site-header__nav-link"
             >
               Events
-            </Link>
-            <Link
+            </NavLink>
+            <NavLink
               to="/team"
-              className="text-gray-700 hover:text-yellow-500 transition-colors"
+              className="site-header__nav-link"
             >
               Team
-            </Link>
+            </NavLink>
           </nav>
 
           <div className="hidden md:flex items-center space-x-3">
@@ -91,13 +92,13 @@ export function Header() {
               <>
                 <Link
                   to="/company-dashboard"
-                  className="px-4 py-2 bg-purple-600 text-white rounded-full font-medium hover:bg-purple-700 transition-colors"
+                  className="px-4 py-2 rounded-full font-medium site-header__action"
                 >
                   Company Dashboard
                 </Link>
                 <button
                   onClick={handleCompanyLogout}
-                  className="px-4 py-2 bg-red-500 text-white rounded-full font-medium hover:bg-red-600 transition-colors"
+                  className="px-4 py-2 rounded-full font-medium site-header__logout"
                 >
                   Logout
                 </button>
@@ -106,13 +107,13 @@ export function Header() {
               <>
                 <Link
                   to="/dashboard"
-                  className="px-4 py-2 bg-blue-600 text-white rounded-full font-medium hover:bg-blue-700 transition-colors"
+                  className="px-4 py-2 rounded-full font-medium site-header__action"
                 >
                   Dashboard
                 </Link>
                 <button
                   onClick={handleLogout}
-                  className="px-4 py-2 bg-red-500 text-white rounded-full font-medium hover:bg-red-600 transition-colors"
+                  className="px-4 py-2 rounded-full font-medium site-header__logout"
                 >
                   Logout
                 </button>
@@ -121,41 +122,41 @@ export function Header() {
               <div className="relative">
                 <button
                   onClick={() => setShowLoginMenu((v) => !v)}
-                  className="px-4 py-2 bg-blue-600 text-white rounded-full font-medium hover:bg-blue-700 transition-colors"
+                  className="px-4 py-2 rounded-full font-medium site-header__action"
                 >
                   Login
                 </button>
                 {showLoginMenu && (
-                  <div className="absolute right-0 mt-2 w-80 bg-white border border-gray-200 rounded-xl shadow-lg p-3 z-50">
+                  <div className="absolute right-0 mt-2 w-80 rounded-xl p-3 z-50 site-header__login-dropdown">
                     <div className="space-y-2">
                       <div>
                         <button
                           onClick={() => { setShowLoginMenu(false); navigate('/login'); }}
-                          className="w-full text-left px-3 py-2 rounded-lg hover:bg-gray-50 text-gray-800 font-medium"
+                          className="w-full text-left px-3 py-2 rounded-lg font-medium site-header__menu-item"
                         >
                           Personal Login
                         </button>
-                        <div className="px-3 pb-2 text-xs text-gray-500">
-                          No account? <Link to="/signup" className="text-blue-600 hover:text-blue-700 font-medium">Register now</Link>
+                        <div className="px-3 pb-2 text-xs site-header__signup-note">
+                          No account?{" "}<Link to="/signup" className="font-medium site-header__register">Register now</Link>
                         </div>
                       </div>
-                      <div className="border-t border-gray-100" />
+                      <div className="border-t site-header__separator" />
                       <div>
                         <button
                           onClick={() => { setShowLoginMenu(false); navigate('/company-login'); }}
-                          className="w-full text-left px-3 py-2 rounded-lg hover:bg-gray-50 text-gray-800 font-medium"
+                          className="w-full text-left px-3 py-2 rounded-lg font-medium site-header__menu-item"
                         >
                           Company Login
                         </button>
-                        <div className="px-3 pb-2 text-xs text-gray-500">
-                          No account? <Link to="/company-signup" className="text-blue-600 hover:text-blue-700 font-medium">Register now</Link>
+                        <div className="px-3 pb-2 text-xs site-header__signup-note">
+                          No account?{" "}<Link to="/company-signup" className="font-medium site-header__register">Register now</Link>
                         </div>
                       </div>
-                      <div className="border-t border-gray-100" />
+                      <div className="border-t site-header__separator" />
                       <div className="px-3 py-2">
                         <div className="flex items-center justify-between">
-                          <span className="text-gray-800 font-medium">Mentor Login</span>
-                          <span className="text-[10px] px-2 py-0.5 rounded-full bg-gray-100 text-gray-600">Coming soon</span>
+                          <span className="font-medium site-header__menu-text">Mentor Login</span>
+                          <span className="text-[10px] px-2 py-0.5 rounded-full site-header__mentor-badge">Coming soon</span>
                         </div>
                       </div>
                     </div>
@@ -166,54 +167,54 @@ export function Header() {
           </div>
 
           <button
-            className="md:hidden"
+            className="md:hidden site-header__menu-toggle"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
           >
             {isMenuOpen ? (
-              <X className="h-6 w-6 text-gray-700" />
+              <X className="h-6 w-6" />
             ) : (
-              <Menu className="h-6 w-6 text-gray-700" />
+              <Menu className="h-6 w-6" />
             )}
           </button>
         </div>
 
         {/* Mobile menu */}
         {isMenuOpen && (
-          <div className="md:hidden py-4">
+          <div className="md:hidden py-4 site-header__mobile-menu">
             <div className="flex flex-col space-y-4">
-              <Link
+              <NavLink
                 to="/about"
-                className="text-gray-700 hover:text-yellow-500 transition-colors"
+                className="site-header__mobile-link"
                 onClick={() => setIsMenuOpen(false)}
               >
                 About
-              </Link>
-              <Link
+              </NavLink>
+              <NavLink
                 to="/chapters"
-                className="text-gray-700 hover:text-yellow-500 transition-colors"
+                className="site-header__mobile-link"
                 onClick={() => setIsMenuOpen(false)}
               >
                 Chapters
-              </Link>
-              <Link
+              </NavLink>
+              <NavLink
                 to="/team"
-                className="text-gray-700 hover:text-yellow-500 transition-colors"
+                className="site-header__mobile-link"
                 onClick={() => setIsMenuOpen(false)}
               >
                 Team
-              </Link>
-              <Link
+              </NavLink>
+              <NavLink
                 to="/events"
-                className="text-gray-700 hover:text-yellow-500 transition-colors"
+                className="site-header__mobile-link"
                 onClick={() => setIsMenuOpen(false)}
               >
                 Past Events
-              </Link>
+              </NavLink>
               {isCompanyAuthenticated ? (
                 <>
                   <Link
                     to="/company-dashboard"
-                    className="px-4 py-2 bg-purple-600 text-white rounded-full font-medium hover:bg-purple-700 transition-colors inline-block text-center"
+                    className="px-4 py-2 rounded-full font-medium inline-block text-center site-header__action"
                     onClick={() => setIsMenuOpen(false)}
                   >
                     Company Dashboard
@@ -223,7 +224,7 @@ export function Header() {
                       handleCompanyLogout();
                       setIsMenuOpen(false);
                     }}
-                    className="px-4 py-2 bg-red-500 text-white rounded-full font-medium hover:bg-red-600 transition-colors text-center"
+                    className="px-4 py-2 rounded-full font-medium text-center site-header__logout"
                   >
                     Logout
                   </button>
@@ -232,7 +233,7 @@ export function Header() {
                 <>
                   <Link
                     to="/dashboard"
-                    className="px-4 py-2 bg-blue-600 text-white rounded-full font-medium hover:bg-blue-700 transition-colors inline-block text-center"
+                    className="px-4 py-2 rounded-full font-medium inline-block text-center site-header__action"
                     onClick={() => setIsMenuOpen(false)}
                   >
                     Dashboard
@@ -242,7 +243,7 @@ export function Header() {
                       handleLogout();
                       setIsMenuOpen(false);
                     }}
-                    className="px-4 py-2 bg-red-500 text-white rounded-full font-medium hover:bg-red-600 transition-colors text-center"
+                    className="px-4 py-2 rounded-full font-medium text-center site-header__logout"
                   >
                     Logout
                   </button>
@@ -250,41 +251,41 @@ export function Header() {
               ) : (
                 <div className="space-y-2">
                   <button
-                    className="px-4 py-2 bg-blue-600 text-white rounded-full font-medium hover:bg-blue-700 transition-colors"
+                    className="px-4 py-2 rounded-full font-medium site-header__action"
                     onClick={() => setShowLoginMenu((v) => !v)}
                   >
                     Login
                   </button>
                   {showLoginMenu && (
-                    <div className="space-y-3 p-3 border border-gray-200 rounded-xl">
+                    <div className="space-y-3 p-3 rounded-xl site-header__login-dropdown site-header__login-dropdown--mobile">
                       <div>
                         <button
                           onClick={() => { setIsMenuOpen(false); setShowLoginMenu(false); navigate('/login'); }}
-                          className="w-full text-left px-3 py-2 rounded-lg hover:bg-gray-50 text-gray-800 font-medium"
+                          className="w-full text-left px-3 py-2 rounded-lg font-medium site-header__menu-item"
                         >
                           Personal Login
                         </button>
-                        <div className="px-3 pb-2 text-xs text-gray-500 text-left">
-                          No account? <Link to="/signup" className="text-blue-600 hover:text-blue-700 font-medium">Register now</Link>
+                        <div className="px-3 pb-2 text-xs text-left site-header__signup-note">
+                          No account?{" "}<Link to="/signup" className="font-medium site-header__register">Register now</Link>
                         </div>
                       </div>
-                      <div className="border-t border-gray-100" />
+                      <div className="border-t site-header__separator" />
                       <div>
                         <button
                           onClick={() => { setIsMenuOpen(false); setShowLoginMenu(false); navigate('/company-login'); }}
-                          className="w-full text-left px-3 py-2 rounded-lg hover:bg-gray-50 text-gray-800 font-medium"
+                          className="w-full text-left px-3 py-2 rounded-lg font-medium site-header__menu-item"
                         >
                           Company Login
                         </button>
-                        <div className="px-3 pb-2 text-xs text-gray-500 text-left">
-                          No account? <Link to="/company-signup" className="text-blue-600 hover:text-blue-700 font-medium">Register now</Link>
+                        <div className="px-3 pb-2 text-xs text-left site-header__signup-note">
+                          No account?{" "}<Link to="/company-signup" className="font-medium site-header__register">Register now</Link>
                         </div>
                       </div>
-                      <div className="border-t border-gray-100" />
+                      <div className="border-t site-header__separator" />
                       <div className="px-3 py-2">
                         <div className="flex items-center justify-between">
-                          <span className="text-gray-800 font-medium">Mentor Login</span>
-                          <span className="text-[10px] px-2 py-0.5 rounded-full bg-gray-100 text-gray-600">Coming soon</span>
+                          <span className="font-medium site-header__menu-text">Mentor Login</span>
+                          <span className="text-[10px] px-2 py-0.5 rounded-full site-header__mentor-badge">Coming soon</span>
                         </div>
                       </div>
                     </div>
