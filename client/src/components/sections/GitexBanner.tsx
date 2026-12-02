@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Tag, Ticket } from 'lucide-react';
 import { FeaturedSlider, FeaturedSlide } from './FeaturedSlider';
 
@@ -70,7 +71,157 @@ const createPartnershipFooter = (
   </div>
 );
 
+function WorldSummit2027Details() {
+  const [copyStatus, setCopyStatus] = useState('');
+
+  const copyDiscountCode = async () => {
+    try {
+      if (!navigator.clipboard?.writeText) {
+        throw new Error('Clipboard access is unavailable in this browser.');
+      }
+      await navigator.clipboard.writeText('FUTUREGPT20');
+      setCopyStatus('Code copied to clipboard.');
+    } catch {
+      setCopyStatus('Copy unavailable. Select FUTUREGPT20 above and copy it.');
+    }
+  };
+
+  return (
+    <div className="border-t border-white/10 mt-8 pt-6 text-left">
+      <details className="group">
+        <summary className="mx-auto w-fit cursor-pointer rounded-full border border-orange-400/40 bg-orange-500/10 px-5 py-2.5 text-center text-sm font-bold text-orange-200 transition-colors hover:bg-orange-500/20 focus:outline-none focus:ring-2 focus:ring-orange-300">
+          Explore both summits, community offer and event details
+        </summary>
+        <div className="mt-8 space-y-8">
+          <section aria-labelledby="wsai27-summits">
+            <h3 id="wsai27-summits" className="mb-4 text-center text-xl font-extrabold text-white sm:text-2xl">
+              🚀 Two Global Summits. One AI Community.
+            </h3>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <article className="rounded-xl border border-white/10 bg-white/5 p-5">
+                <h4 className="text-sm font-extrabold tracking-wide text-orange-300">
+                  📍 WORLD SUMMIT AI AMERICAS
+                </h4>
+                <p className="mt-3 text-sm text-slate-300">📅 7–8 April 2027</p>
+                <p className="mt-1 text-sm text-slate-300">📌 Montréal, Canada</p>
+              </article>
+              <article className="rounded-xl border border-white/10 bg-white/5 p-5">
+                <h4 className="text-sm font-extrabold tracking-wide text-orange-300">
+                  📍 WORLD SUMMIT AI AMSTERDAM
+                </h4>
+                <p className="mt-3 text-sm text-slate-300">📅 6–7 October 2027</p>
+                <p className="mt-1 text-sm text-slate-300">📌 Amsterdam, Netherlands</p>
+              </article>
+            </div>
+          </section>
+
+          <section aria-labelledby="wsai27-highlights">
+            <h3 id="wsai27-highlights" className="mb-4 text-center text-xl font-extrabold text-white">
+              What can you expect?
+            </h3>
+            <ul className="mx-auto grid max-w-5xl gap-x-8 gap-y-3 text-sm leading-relaxed text-slate-300 sm:grid-cols-2">
+              <li>Conversations with global AI leaders and pioneering researchers.</li>
+              <li>Insights into Generative AI, Agentic AI and emerging technologies.</li>
+              <li>Real-world AI applications and enterprise transformation.</li>
+              <li>Startup showcases, investment opportunities and collaborations.</li>
+              <li>Discussions around AI security, governance, ethics and responsible innovation.</li>
+              <li>Networking with the people shaping the next generation of AI.</li>
+            </ul>
+          </section>
+
+          <section className="rounded-2xl border border-orange-400/30 bg-orange-500/10 p-5 sm:p-7" aria-labelledby="wsai27-offer">
+            <h3 id="wsai27-offer" className="text-center text-xl font-extrabold text-white sm:text-2xl">
+              🤝 A Special Opportunity for the FutureGPT Community!
+            </h3>
+            <p className="mt-3 text-center leading-relaxed text-slate-300">
+              We are pleased to bring our community an exclusive <strong className="text-orange-300">20% discount</strong> on registration for both summits.
+            </p>
+            <div className="mx-auto mt-5 flex max-w-md flex-col items-center justify-center gap-3 rounded-xl border border-orange-300/30 bg-slate-950/50 p-4 sm:flex-row">
+              <div className="text-center sm:text-left">
+                <p className="text-xs font-bold uppercase tracking-[0.16em] text-slate-400">🎟️ Exclusive Registration Code</p>
+                <code className="mt-1 block select-all text-2xl font-extrabold tracking-widest text-orange-300">FUTUREGPT20</code>
+              </div>
+              <button
+                type="button"
+                onClick={copyDiscountCode}
+                className="rounded-full border border-orange-400/50 px-4 py-2 text-sm font-bold text-orange-200 transition-colors hover:bg-orange-500/15 focus:outline-none focus:ring-2 focus:ring-orange-300"
+              >
+                Copy code
+              </button>
+            </div>
+            <p className="mt-2 min-h-5 text-center text-xs text-slate-400" role="status" aria-live="polite">
+              {copyStatus}
+            </p>
+            <div className="mt-5 flex flex-col justify-center gap-3 sm:flex-row">
+              <a
+                href="https://ti.to/inspiredminds/world-summit-ai-americas-2027/discount/FUTUREGPT20"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-orange-500 to-pink-500 px-6 py-3 text-center text-sm font-bold text-white shadow-lg transition-all hover:from-orange-400 hover:to-pink-400"
+              >
+                Register for Montréal
+              </a>
+              <a
+                href="https://ti.to/inspiredminds/world-summit-ai-2027/discount/FUTUREGPT20"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center rounded-full border border-orange-400/60 px-6 py-3 text-center text-sm font-bold text-orange-200 transition-colors hover:bg-orange-500/10"
+              >
+                Register for Amsterdam
+              </a>
+            </div>
+          </section>
+
+          <section aria-labelledby="wsai27-websites">
+            <h3 id="wsai27-websites" className="mb-3 text-center text-lg font-bold text-white">
+              Explore the events
+            </h3>
+            <div className="flex flex-wrap justify-center gap-x-6 gap-y-3 text-sm">
+              <a
+                href="https://worldsummit.ai/?utm_campaign=59738969-WSAI27%20-%20Partnership%20-%20FutureGpt&utm_source=WSAI27%20-%20Partnership%20-%20FutureGpt"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-orange-300 underline decoration-orange-400/60 underline-offset-4 hover:text-orange-200"
+              >
+                Amsterdam official event website
+              </a>
+              <a
+                href="https://americas.worldsummit.ai/?utm_campaign=59738472-WSAIAM27%20-%20Partnership%20-%20FutureGpt%20&utm_source=WSAIAM27%20-%20Partnership%20-%20FutureGpt"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-orange-300 underline decoration-orange-400/60 underline-offset-4 hover:text-orange-200"
+              >
+                Montréal official event website
+              </a>
+            </div>
+          </section>
+
+          <section className="border-t border-white/10 pt-6 text-center leading-relaxed text-slate-300">
+            <p>
+              At FutureGPT, we believe the future of AI belongs to those who collaborate, experiment and turn ideas into meaningful impact.
+            </p>
+            <p className="mt-3">
+              Let's connect with the global AI ecosystem and join the conversations shaping tomorrow.
+            </p>
+            <p className="mt-3 font-bold text-orange-300">See you in Montréal and Amsterdam!</p>
+          </section>
+        </div>
+      </details>
+    </div>
+  );
+}
+
 const partnershipSlides: FeaturedSlide[] = [
+  {
+    image: '/WAI2027_banner.png',
+    imageAlt: 'World Summit AI 2027 banner',
+    badge: 'FutureGPT – Official Community Partner',
+    title: 'World Summit AI 2027',
+    subtitle: 'The Global AI Community Is Coming Together. Will You Be There?',
+    description:
+      "Introducing World Summit AI 2027 – one of the world's leading global gatherings dedicated to Artificial Intelligence and emerging technologies. Since its launch in 2017, World Summit AI has brought together influential AI researchers, technology leaders, enterprise executives, startup founders, investors, policymakers and innovators to explore the opportunities, challenges and real-world applications of AI.",
+    footer: <WorldSummit2027Details />,
+  },
   {
     image: '/GITEX_GLOBAL.jpeg',
     imageAlt: 'GITEX GLOBAL 2026, 7-11 December 2026, Dubai, UAE',
